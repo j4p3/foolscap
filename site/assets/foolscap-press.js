@@ -255,7 +255,7 @@
   }
 
   /* ---- Glitch images ----------------------------------------------------
-     The split-ink pass of the plate shader, for any same-origin image. One
+     The split-ink pass of the plate shader, for any readable image. One
      shared WebGL2 context renders every figure; each figure shows a 2D copy.
      Still by default; it moves only while the pointer or focus is on it. */
   const glitchKey = "foolscap-glitch";
@@ -336,7 +336,7 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       const u = (name) => gl.getUniformLocation(program, name);
       glState = { size: u("size"), t: u("t"), seed: u("seed"), bound: null };
-      glCanvas.addEventListener("webglcontextlost", () => { glState = null; glFailed = true; setGlitch(false); });
+      glCanvas.addEventListener("webglcontextlost", () => { glState = null; glFailed = true; setGlitch(glitchOn); });
     } catch (error) {
       glFailed = true;
       glState = null;
@@ -375,9 +375,47 @@
       return false;
     }
   }
+  /* Images the shader may not read (another origin without CORS, or no WebGL2)
+     get the same band shift and channel split from an SVG filter instead. */
+  let filterHost = null, filterCount = 0;
+  function filterFor(entry) {
+    if (entry.filter) return entry.filter;
+    if (!filterHost) {
+      filterHost = document.createElementNS(svgNS, "svg");
+      filterHost.setAttribute("aria-hidden", "true");
+      filterHost.setAttribute("width", "0");
+      filterHost.setAttribute("height", "0");
+      filterHost.style.position = "absolute";
+      document.body.append(filterHost);
+    }
+    const id = "fc-glitch-filter-" + ++filterCount;
+    filterHost.insertAdjacentHTML("beforeend",
+      `<filter id="${id}" x="-6%" y="0" width="112%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.00001 0.045" numOctaves="1" seed="${entry.seed}" result="noise"/>
+        <feComponentTransfer in="noise" result="bands">
+          <feFuncR type="discrete" tableValues=".5 .5 .5 .5 .5 .22 .5 .5 .5 .5 .5 .8 .5 .5 .5 .5 .5 .5"/>
+          <feFuncG type="discrete" tableValues=".5 .5"/>
+        </feComponentTransfer>
+        <feDisplacementMap in="SourceGraphic" in2="bands" scale="30" xChannelSelector="R" yChannelSelector="G" result="moved"/>
+        <feColorMatrix in="moved" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red"/>
+        <feOffset in="red" dx="-2" dy="0" result="redShift"/>
+        <feColorMatrix in="moved" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green"/>
+        <feColorMatrix in="moved" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blue"/>
+        <feOffset in="blue" dx="2" dy="1" result="blueShift"/>
+        <feBlend in="redShift" in2="green" mode="screen" result="rg"/>
+        <feBlend in="rg" in2="blueShift" mode="screen"/>
+      </filter>`);
+    entry.filter = filterHost.lastElementChild;
+    return entry.filter;
+  }
   function show(figure) {
-    const ok = glitchOn && render(figure, 0);
-    figure.dataset.fcGlitch = ok ? "on" : "off";
+    const entry = figures.get(figure);
+    if (!entry) return;
+    let mode = "off";
+    if (glitchOn) mode = render(figure, 0) ? "on" : "filter";
+    entry.img.style.filter = mode === "filter" ? `url(#${filterFor(entry).id})` : "";
+    if (mode === "filter") entry.filter.firstElementChild.setAttribute("seed", entry.seed);
+    figure.dataset.fcGlitch = mode;
   }
   function tickGlitch(stamp) {
     glitchFrame = 0;
@@ -385,7 +423,10 @@
     if (stamp - glitchPrev >= 1000 / 30) {
       glitchTime += Math.min(0.08, (stamp - glitchPrev) / 1000);
       glitchPrev = stamp;
-      render(hot, glitchTime);
+      const entry = figures.get(hot);
+      if (hot.dataset.fcGlitch === "filter") {
+        entry.filter.firstElementChild.setAttribute("seed", entry.seed + Math.floor(glitchTime * 7));
+      } else render(hot, glitchTime);
     }
     glitchFrame = requestAnimationFrame(tickGlitch);
   }
@@ -398,7 +439,7 @@
     }
   }
   function setGlitch(value) {
-    glitchOn = value && !glFailed;
+    glitchOn = !!value;
     try { sessionStorage.setItem(glitchKey, glitchOn ? "on" : "off"); } catch {}
     for (const figure of figures.keys()) {
       if (figure.isConnected) show(figure);
@@ -406,7 +447,7 @@
     }
     document.querySelectorAll("[data-fc-glitch-toggle]").forEach((b) => {
       b.setAttribute("aria-pressed", String(glitchOn));
-      b.hidden = glFailed || !figures.size;
+      b.hidden = !figures.size;
     });
     syncGlitch();
   }
@@ -424,7 +465,7 @@
     canvas.setAttribute("aria-hidden", "true");
     img.after(canvas);
     figures.set(figure, { img, canvas, seed: Math.floor(Math.random() * 97) });
-    const start = () => { show(figure); glitchResize.observe(img); };
+    const start = () => { if (figure.isConnected) { show(figure); glitchResize.observe(img); } };
     if (img.complete && img.naturalWidth) start();
     else img.addEventListener("load", start, { once: true });
     const enter = () => { hot = figure; glitchPrev = performance.now(); syncGlitch(); };

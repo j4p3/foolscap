@@ -27,7 +27,7 @@ Foolscap page can use. It is optional and sits on top of the kit.
 | `.fc-jump` | Underlined text link with a hatch trail | The one action on a quiet page, in place of a plated button. |
 | `.fc-punch`, `.fc-tickrule` | Printer's marks | Masthead rail and colophon. |
 | `.fc-raster` (+ `.fc-raster-spot`) | Pixel-screen bar fill | Simple measures. Set the width inline and keep the value explicit beside it. |
-| `.fc-glitch` | Split-ink image treatment | Wrap an `<img>`. Still by default, moves under the pointer or focus. `fcPress.wrapImages(".fc-prose img")` wraps Markdown output. Same-origin images only; anything else is left alone. |
+| `.fc-glitch` | Split-ink image treatment | Wrap an `<img>`. Still by default, moves under the pointer or focus. `fcPress.wrapImages(".fc-prose img")` wraps Markdown output. Images the shader cannot read (another origin without CORS, or no WebGL2) get the same band shift and channel split from an SVG filter. |
 | `[data-fc-ambient]` | Pause button for the ground and dividers | Put `.fc-ambient` on it with the two icon paths (`.fc-ambient-pause`, `.fc-ambient-resume`). Hidden under reduced motion, which keeps everything still. |
 | `[data-fc-glitch-toggle]` | Page-wide glitch switch | Style with `.fc-glitch-toggle`. The choice lasts for the tab session. |
 

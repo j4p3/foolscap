@@ -155,6 +155,7 @@
     position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none;
   }
   .fc-glitch[data-fc-glitch="on"] > img { opacity: 0; }
+  .fc-glitch[data-fc-glitch="filter"] > canvas { display: none; }
   .fc-glitch-toggle {
     display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px;
     background: none; border: 0; padding: 0; cursor: pointer; color: inherit;

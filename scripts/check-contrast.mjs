@@ -64,6 +64,8 @@ const pairs = [
   ["color.feedback.warning", "color.feedback.warning-surface", 4.5, "warning note"],
   ["color.feedback.danger", "color.feedback.danger-surface", 4.5, "danger note"],
   ["color.chart.axis", "color.surface.page", 4.5, "axis labels"],
+  // Chart series are non-text graphics (3:1) on the pane they are drawn in.
+  ...Array.from({ length: 12 }, (_, i) => [`color.chart.${i + 1}`, "color.surface.raised", 3, `chart series ${i + 1} on pane`]),
   // Graph pattern: label text is text (4.5); marks/rings/edges are non-text
   // graphics (WCAG 1.4.11, 3:1) against the graph plate.
   ["component.graph.label.text", "component.graph.background", 4.5, "graph label"],

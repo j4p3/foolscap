@@ -21,7 +21,8 @@ function fcTokens() {
   const s = getComputedStyle(document.documentElement);
   const v = (name) => s.getPropertyValue(name).trim();
   return {
-    series: [1, 2, 3, 4, 5, 6].map((i) => v(`--fc-color-chart-${i}`)),
+    // chart.1–6 is the core ramp; 7–12 extend it for figures with more categories
+    series: Array.from({ length: 12 }, (_, i) => v(`--fc-color-chart-${i + 1}`)).filter(Boolean),
     ink: v("--fc-color-chart-ink"),
     grid: v("--fc-color-chart-grid"),
     axis: v("--fc-color-chart-axis"),
@@ -49,9 +50,17 @@ function fcPlotDefaults(overrides = {}) {
   );
 }
 
-/* Render a chart into `el`, re-rendering on theme change.
-   `build` is a function(tokens) -> Plot spec (the object passed to Plot.plot). */
-function fcChart(el, build) {
+/* Render a chart into `el`, re-rendering on theme change and when `el` is resized.
+   `build` is a function(tokens) -> Plot spec (the object passed to Plot.plot).
+   Options:
+     onRender(plot, tokens)  called after each render with the element Plot returned
+                             (for scale-aware overlays and pointer handling).
+   The first render waits until `el` has a width, so charts can be built into
+   detached nodes. Listeners detach themselves once `el` leaves the document;
+   call the returned dispose() to detach them sooner. */
+function fcChart(el, build, opts = {}) {
+  let lastWidth = -1;
+  let rendered = false;
   const render = () => {
     el.innerHTML = "";
     const t = fcTokens();
@@ -66,17 +75,40 @@ function fcChart(el, build) {
     for (const ax of ["x", "y"]) {
       spec[ax] = Object.assign({ grid: true }, spec[ax] || {});
     }
-    el.append(Plot.plot(spec));
+    const plot = Plot.plot(spec);
+    el.append(plot);
     // paint grid lines in the graph-paper ink
     el.querySelectorAll("[aria-label$='grid'] line").forEach((l) => {
       l.setAttribute("stroke", t.grid);
       l.setAttribute("stroke-opacity", "1");
     });
+    lastWidth = el.clientWidth;
+    rendered = true;
+    if (opts.onRender) opts.onRender(plot, t);
   };
-  render();
-  document.addEventListener("fc:theme", render);
-  addEventListener("resize", () => {
+  const onTheme = () => (el.isConnected ? render() : dispose());
+  let ro = null;
+  const onResize = () => {
     clearTimeout(el._fcT);
-    el._fcT = setTimeout(render, 150);
-  });
+    el._fcT = setTimeout(() => {
+      if (!el.isConnected) return rendered && dispose();
+      if (el.clientWidth && el.clientWidth !== lastWidth) render();
+    }, rendered ? 150 : 0);
+  };
+  function dispose() {
+    document.removeEventListener("fc:theme", onTheme);
+    if (ro) ro.disconnect();
+    else removeEventListener("resize", onResize);
+    clearTimeout(el._fcT);
+  }
+  if (el.isConnected && el.clientWidth) render();
+  document.addEventListener("fc:theme", onTheme);
+  if (typeof ResizeObserver === "function") {
+    ro = new ResizeObserver(onResize);
+    ro.observe(el);
+  } else {
+    if (!rendered) render();
+    addEventListener("resize", onResize);
+  }
+  return { render, dispose };
 }

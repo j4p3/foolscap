@@ -70,7 +70,8 @@ honors `prefers-color-scheme`).
    ```
 3. Dark mode: set `data-theme="dark"` on `<html>`.
 4. Charts: include `foolscap-plot.js` and render with `fcChart(el, tokens => spec)`
-   (Observable Plot; re-themes live on mode switch).
+   (Observable Plot; re-themes live on mode switch and on resize). Twelve series
+   colours: `chart.1–6`, then `chart.7–12` for figures with more categories.
 5. Node-link graphs: include `site/assets/foolscap-graph.js` (no dependencies) and
    compose `.fc-graph*` classes — see `docs/graph.md`.
 

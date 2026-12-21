@@ -55,6 +55,9 @@ Dark ("blueprint") mode swaps grounds to `prussian-950/900/800` and inks to
 - `feedback.*` pairs (`info`, `success`, `warning`, `danger` on their `-surface`
   tints) are for notices and status only, never decoration.
 - Charts draw from `color.chart.1–6` in order; single-series figures use `chart.ink`.
+  Figures with more than six categories (one colour per player, say) continue into
+  `chart.7–12`, which reuse the graph inks (blue, oxblood, forest, umber) plus plum and
+  verdigris. Past six series, prefer direct labels or a legend over colour alone.
 - All shipping text pairs must pass WCAG AA (verify: `node scripts/check-contrast.mjs`);
   body-on-page pairs pass AAA.
 
@@ -196,9 +199,13 @@ the DOM at render time, so charts re-theme with mode switches):
 - Ground transparent (paper shows through); plot area may draw the graph-paper grid
   (`chart.grid` hairlines, both axes).
 - Axis/tick labels: Plex Mono 11–12px, `chart.axis` ink; axis titles mono caps.
-- Series colors `chart.1–6` in order; single series uses `chart.ink`. Every series
-  colour clears 3:1 against the pane in both modes (`chart.4` is ochre-600 in paper
-  mode for this reason).
+- Series colors `chart.1–6` in order (extended through `chart.12`); single series uses
+  `chart.ink`. Every series colour clears 3:1 against the pane in both modes, audited by
+  `check-contrast.mjs` (`chart.4` is ochre-600 in paper mode for this reason).
+- `fcChart(el, build, { onRender })` re-renders on theme change and when `el` resizes,
+  defers its first render until `el` has a width, and detaches its listeners once `el`
+  leaves the document (or on the returned `dispose()`). `onRender(plot, tokens)` gets the
+  rendered element for overlays that need `plot.scale("x")`.
 - Lines 1.5px; points ≤3px radius; bars hairline-stroked in ink, filled with series
   color at full opacity — no gradients, no rounded bars, no blur.
 - Direct-label series when ≤4 series; legend (mono caps) only above that.

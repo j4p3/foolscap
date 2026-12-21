@@ -94,7 +94,11 @@
       "oxblood":       { "$value": "#7C2B33" },
       "oxblood-pale":  { "$value": "#E3A3A9" },
       "umber":         { "$value": "#6A4524" },
-      "umber-pale":    { "$value": "#D6B48E" }
+      "umber-pale":    { "$value": "#D6B48E" },
+      "plum":          { "$value": "#6B4677" },
+      "plum-pale":     { "$value": "#C9AFD6" },
+      "verdigris":     { "$value": "#22706C" },
+      "verdigris-pale": { "$value": "#87CBC4" }
     },
 
     "surface": {
@@ -156,13 +160,19 @@
     },
 
     "chart": {
-      "$description": "SEMANTIC. Figure inks: a muted engineering-ink categorical ramp plus chart furniture.",
+      "$description": "SEMANTIC. Figure inks: a muted engineering-ink categorical ramp (1–6, extended to 12 with the graph inks) plus chart furniture.",
       "1": { "$value": "{color.spruce.600}", "$extensions": { "fc.modes": { "dark": "{color.spruce.300}" } } },
       "2": { "$value": "{color.rust.500}", "$extensions": { "fc.modes": { "dark": "{color.rust.300}" } } },
       "3": { "$value": "{color.prussian.500}", "$extensions": { "fc.modes": { "dark": "{color.prussian.300}" } } },
       "4": { "$value": "{color.ochre.600}", "$description": "Ochre-600 on paper: ochre-500 measured 2.2:1 and failed the 3:1 graphics floor.", "$extensions": { "fc.modes": { "dark": "{color.ochre.300}" } } },
       "5": { "$value": "{color.olive.500}", "$extensions": { "fc.modes": { "dark": "{color.olive.300}" } } },
       "6": { "$value": "{color.gray.500}", "$extensions": { "fc.modes": { "dark": "{color.gray.300}" } } },
+      "7": { "$value": "{color.ink.blue}", "$description": "Series 7–12 extend the ramp for figures with more than six categories (e.g. one colour per player); draw 1–6 first.", "$extensions": { "fc.modes": { "dark": "{color.ink.blue-pale}" } } },
+      "8": { "$value": "{color.ink.oxblood}", "$extensions": { "fc.modes": { "dark": "{color.ink.oxblood-pale}" } } },
+      "9": { "$value": "{color.ink.forest}", "$extensions": { "fc.modes": { "dark": "{color.ink.forest-pale}" } } },
+      "10": { "$value": "{color.ink.umber}", "$extensions": { "fc.modes": { "dark": "{color.ink.umber-pale}" } } },
+      "11": { "$value": "{color.ink.plum}", "$extensions": { "fc.modes": { "dark": "{color.ink.plum-pale}" } } },
+      "12": { "$value": "{color.ink.verdigris}", "$extensions": { "fc.modes": { "dark": "{color.ink.verdigris-pale}" } } },
       "grid": { "$value": "#D9CEB4", "$description": "Graph-paper grid lines.", "$extensions": { "fc.modes": { "dark": "#1D3641" } } },
       "axis": { "$value": "{color.gray.600}", "$extensions": { "fc.modes": { "dark": "{color.gray.300}" } } },
       "ink":  { "$value": "{color.spruce.800}", "$description": "Default mark ink for single-series figures.", "$extensions": { "fc.modes": { "dark": "{color.cream.100}" } } }

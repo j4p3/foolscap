@@ -169,17 +169,11 @@
     dividers.set(svg, createDivider(svg, ruleCount++));
     ruleObserver.observe(svg);
   }
-  /* Build a whole divider: number, wave, register mark. */
-  function divider(number) {
+  /* Build a whole divider: wave and register mark. Dividers carry no number. */
+  function divider() {
     const el = document.createElement("div");
     el.className = "fc-divider";
     el.setAttribute("aria-hidden", "true");
-    if (number != null && number !== "") {
-      const n = document.createElement("span");
-      n.className = "fc-matrix";
-      n.textContent = typeof number === "number" ? String(number).padStart(2, "0") : number;
-      el.append(n);
-    }
     const svg = document.createElementNS(svgNS, "svg");
     svg.classList.add("fc-wave");
     const mark = document.createElement("span");

@@ -18,13 +18,13 @@ Foolscap page can use. It is optional and sits on top of the kit.
 | Class / hook | What it is | Use |
 |---|---|---|
 | `.fc-paper` | Fixed, drifting Voronoi ground in four shades of the page colour | One empty `<div>` at the top of `<body>`. Keep the page colour on `<html>` and leave `<body>` transparent. Without WebGL or the bundle the solid ground stays. |
-| `.fc-sheet` | Opaque block for running text | Wrap paragraphs and notes so they never sit on the texture. Headings and title blocks sit directly on the ground. |
+| `.fc-sheet` | Opaque block for running text, with a feathered edge that fades into the ground (`--fc-sheet-feather`, default `0.9rem`) | Wrap paragraphs and notes so they never sit on the texture. Headings and title blocks sit directly on the ground. |
 | `.fc-ground` | Softer, feathered ground | Figures, charts and data panels. |
-| `.fc-divider` + `svg.fc-wave` + `.fc-register` | Section break: eight threads twist around a rule | One per major section, optionally led by a `.fc-matrix` number. `fcPress.divider(3)` builds one. Smaller subdivisions only need type and space. |
-| `.fc-matrix` | Five-by-seven dot-matrix cut | Short identifiers: subjects, plate and figure numbers, section counts. A–Z, 0–9 and `. - / : + % '`. Anything else stays plain mono. The text stays in the DOM. Add `.fc-matrix-plain` for large numerals. |
+| `.fc-divider` + `svg.fc-wave` + `.fc-register` | Section break: eight threads twist around a rule | One per major section. Dividers carry no number. `fcPress.divider()` builds one. Smaller subdivisions only need type and space. |
+| `.fc-matrix` | Five-by-seven dot-matrix cut | Short identifiers: subjects, plate and figure numbers. A–Z, 0–9 and `. - / : + % '`. Anything else stays plain mono. The text stays in the DOM. Add `.fc-matrix-plain` for large numerals. |
 | `.fc-rubric`, `.fc-hatch` | Subject line with a hatched spacer | Above a headline. |
 | `.fc-credit`, `.fc-caption` | Secondary text in Lora italic | Bylines, captions and notes. No tracking. |
-| `.fc-jump` | Underlined text link with a hatch trail | The one action on a quiet page, in place of a plated button. |
+| `.fc-jump` | Underlined text link with a hatch trail | Secondary actions. Primary, secondary and destructive buttons keep `.fc-btn-plated`. |
 | `.fc-punch`, `.fc-tickrule` | Printer's marks | Masthead rail and colophon. |
 | `.fc-raster` (+ `.fc-raster-spot`) | Pixel-screen bar fill | Simple measures. Set the width inline and keep the value explicit beside it. |
 | `.fc-glitch` | Split-ink image treatment | Wrap an `<img>`. Still by default, moves under the pointer or focus. `fcPress.wrapImages(".fc-prose img")` wraps Markdown output. Images the shader cannot read (another origin without CORS, or no WebGL2) get the same band shift and channel split from an SVG filter. |

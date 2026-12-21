@@ -37,14 +37,14 @@
       <p class="fc-credit mt-4">Foolscap <span class="fc-sep">⁄</span> include after foolscap.css</p>
     </div>
 
-    <div class="fc-divider" aria-hidden="true"><span class="fc-matrix">01</span><svg class="fc-wave"></svg><span class="fc-register"></span></div>
+    <div class="fc-divider" aria-hidden="true"><svg class="fc-wave"></svg><span class="fc-register"></span></div>
 
     <div class="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
       <section>
         <h2 class="font-display text-h2 tracking-tight mb-5">Ground, sheet and divider</h2>
         <div class="fc-sheet fc-prose">
-          <p><code>.fc-paper</code> is a fixed Voronoi ground in four shades of the page colour. Keep the page background on <code>html</code>, leave <code>body</code> transparent, and wrap running text in <code>.fc-sheet</code> so paragraphs sit on a solid block.</p>
-          <p><code>.fc-divider</code> holds a dot-matrix number, an <code>svg.fc-wave</code> and a <code>.fc-register</code> mark. Eight threads open one by one, twist around the rule and close. Use one per major section. Smaller subdivisions only need type and space.</p>
+          <p><code>.fc-paper</code> is a fixed Voronoi ground in four shades of the page colour. Keep the page background on <code>html</code>, leave <code>body</code> transparent, and wrap running text in <code>.fc-sheet</code> so paragraphs sit on a solid block whose edge feathers into the ground.</p>
+          <p><code>.fc-divider</code> holds an <code>svg.fc-wave</code> and a <code>.fc-register</code> mark, with no number. Eight threads open one by one, twist around the rule and close. Use one per major section. Smaller subdivisions only need type and space.</p>
           <p>A button with <code>data-fc-ambient</code> pauses the ground and the dividers together. Reduced motion keeps both still.</p>
         </div>
       </section>
@@ -55,14 +55,14 @@
       </figure>
     </div>
 
-    <div class="fc-divider" aria-hidden="true"><span class="fc-matrix">02</span><svg class="fc-wave"></svg><span class="fc-register"></span></div>
+    <div class="fc-divider" aria-hidden="true"><svg class="fc-wave"></svg><span class="fc-register"></span></div>
 
     <div class="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
       <section>
         <h2 class="font-display text-h2 tracking-tight mb-5">Labels, marks and measures</h2>
         <div class="fc-sheet fc-prose">
-          <p><code>.fc-matrix</code> sets a short identifier in a five-by-seven pixel cut: subjects, plate and figure numbers, section counts. The text stays in the document. Anything outside the cut falls back to plain mono, and prose, controls and axis ticks keep conventional letterforms.</p>
-          <p><code>.fc-rubric</code>, <code>.fc-hatch</code>, <code>.fc-punch</code> and <code>.fc-tickrule</code> are the printer's marks. <code>.fc-credit</code> and <code>.fc-caption</code> set secondary text in Lora italic. <code>.fc-jump</code> is the text link that replaces a plated button on a quiet page.</p>
+          <p><code>.fc-matrix</code> sets a short identifier in a five-by-seven pixel cut: subjects, plate and figure numbers. The text stays in the document. Anything outside the cut falls back to plain mono, and prose, controls and axis ticks keep conventional letterforms.</p>
+          <p><code>.fc-rubric</code>, <code>.fc-hatch</code>, <code>.fc-punch</code> and <code>.fc-tickrule</code> are the printer's marks. <code>.fc-credit</code> and <code>.fc-caption</code> set secondary text in Lora italic. <code>.fc-jump</code> is a quiet text link for secondary actions. Primary actions keep the plated button.</p>
           <p><a class="fc-jump" href="styleguide.html">See the full specimen <span class="fc-hatch" aria-hidden="true"></span></a></p>
         </div>
       </section>

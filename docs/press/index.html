@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-proof="newsprint">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Shrinking Atlantic · Foolscap press proofs</title>
+<link rel="stylesheet" href="../../dist/foolscap.vars.css">
+<link rel="stylesheet" href="press.css">
+<noscript><style>.plate,.choices,.data{display:none}.hero,article{display:block}</style></noscript>
+<script>if(new URLSearchParams(location.search).get('view')==='reader') document.documentElement.dataset.view='reader'</script>
+<script defer src="vendor/paper-voronoi.js"></script>
+<script defer src="paper.js"></script>
+<script defer src="ornament.js"></script>
+<script defer src="plate.js"></script>
+<script defer src="proof.js"></script>
+</head>
+<body id="top">
+<div id="paper" aria-hidden="true"></div>
+<a class="skip" href="#reading">Skip to article</a>
+<header>
+  <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true" width="38" height="38">
+    <circle cx="24" cy="24" r="17" stroke="currentColor" fill="none" stroke-width="1.6"/>
+    <path d="M24 0L28 20L48 24L28 28L24 48L20 28L0 24L20 20Z M9 9L24 19L39 9L29 24L39 39L24 29L9 39L19 24Z" fill="currentColor"/>
+    <circle cx="24" cy="24" r="3" fill="var(--paper)"/>
+  </svg>Foolscap</div>
+  <span class="folio"><span class="punch" aria-hidden="true"></span>Vol. I &nbsp; / &nbsp; No. 04</span>
+  <div class="settings">
+    <div role="group" aria-label="Page theme" class="choices">
+      <button data-mode="0" aria-pressed="true">Newsprint</button>
+      <button data-mode="1" aria-pressed="false">Blueprint</button>
+    </div>
+    <button hidden id="ambient" aria-label="Pause background and dividers" title="Pause background and dividers">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+        <path class="pause" d="M4 2h2.6v12H4zM9.4 2H12v12H9.4z"/>
+        <path class="resume" d="M4 2l10 6-10 6z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+<main id="reader" tabindex="-1">
+  <div class="hero">
+    <div class="heading">
+      <a href="?" class="return">← Cover</a>
+      <div class="rubric"><span class="matrix">Maritime history</span><i aria-hidden="true"></i> 1838–1952</div>
+      <h1>The Shrinking<br> <i>Atlantic</i></h1>
+      <p class="deck">In 1838 the crossing took fifteen days and a following wind. By 1952 it took three and a half.</p>
+      <div class="credit">By J. P. Bonner <span>⁄</span> September 28, 2026</div>
+      <a class="jump" href="?view=reader">Read the story <span class="trail" aria-hidden="true"></span><svg width="16" height="18" aria-hidden="true" viewBox="0 0 16 18"><path d="M1 9H15M8 2L15 9L8 16" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    </div>
+    <figure class="plate">
+      <div class="art" role="img" aria-label="Engraving of a two-funnel Atlantic liner cutting through waves under a navigation circle.">
+        <canvas id="source"></canvas><canvas id="effect" hidden></canvas>
+      </div>
+      <figcaption><span><b class="matrix">Plate 01</b> <i>Atlantic liner</i></span>
+        <div><button id="glitch" hidden aria-pressed="false">Glitch</button><button id="lens" hidden>Move lens</button><button id="play" hidden>Play motion</button></div>
+      </figcaption>
+    </figure>
+  </div>
+  <article tabindex="-1" id="reading">
+    <div class="divider" aria-hidden="true"><span class="matrix">01</span><svg class="wave"></svg><span class="finish"></span></div>
+    <div class="story">
+      <h2>The record as a curve</h2>
+      <div class="story-copy">
+        <p>The North Atlantic is the best-documented stretch of water on Earth, and for a hundred years its passenger record — the <em>Blue Riband</em> — was the most public benchmark in engineering.</p>
+        <p>Every record crossing left a number. Departure mark, arrival mark, distance run, average speed. Read together, the entries in the ledger trace a staircase with two long landings.</p>
+        <p>In 1909 the <em>Mauretania</em> raised the record to 26.06 knots. For twenty years, that number stood. By the time the <em>United States</em> made her run in 1952, the record had climbed another eight and a half knots.</p>
+      </div>
+    </div>
+    <figure class="data">
+      <figcaption><b class="matrix">Fig. 01</b> <i>Westbound record speed, in knots</i></figcaption>
+      <svg viewBox="0 0 370 189" role="img" aria-label="A staircase from 8.66 knots in 1838 to 34.51 in 1952. The record remained at 26.06 from 1909 through 1928.">
+        <path d="M28 24H354M28 72H354M28 120H354M28 155H354" stroke="var(--rule)" fill="none"/>
+        <text x="0" y="28">35</text><text x="0" y="76">25</text><text x="0" y="124">15</text>
+        <text x="27" y="177">1838</text><text x="168" y="177">1895</text><text x="322" y="177">1952</text>
+        <path id="steps" stroke="currentColor" stroke-width="2" fill="none"/>
+        <g id="marks" fill="var(--rust)"></g>
+      </svg>
+      <details>
+        <summary>View all 18 records</summary>
+        <table><caption>Westbound records</caption><thead><tr><th scope="col">Year</th><th scope="col">Knots</th><th scope="col">Propulsion</th></tr></thead>
+        <tbody></tbody></table>
+      </details>
+    </figure>
+    <div class="divider" aria-hidden="true"><span class="matrix">02</span><svg class="wave"></svg><span class="finish"></span></div>
+    <div class="story continuation">
+      <h2>Days at sea</h2>
+      <div class="story-copy">
+        <p>Knots flatter the engineers. Days tell the passengers’ story. At the <em>Great Western</em>’s 8.66 knots, a standard passage of 3,000 nautical miles works out to 14.4 days. At the <em>United States</em>’ 34.51 knots, the same passage takes 3.6 days.<sup><a href="#note" id="ref" aria-label="Note 1">1</a></sup></p>
+        <p>The Atlantic, of course, never actually shrank. It remains 3,000 miles of indifferent gray water. What shrank was the tolerable distance between a decision made in London and a signature needed in New York.</p>
+        <aside id="note"><b class="matrix">Note 1</b> Equivalent days at sea are distance divided by speed in knots and then by 24. Actual voyages varied in length. <a href="#ref" aria-label="Return to note reference">↩</a></aside>
+      </div>
+    </div>
+    <figure class="duration">
+      <figcaption><b class="matrix">Fig. 02</b> <i>Days for 3,000 nautical miles</i></figcaption>
+      <div class="crossing"><span>1838</span><span class="matrix">14.4</span></div>
+      <div class="raster" aria-hidden="true"></div>
+      <div class="crossing"><span>1952</span><span class="matrix">3.6</span></div>
+      <div class="raster" aria-hidden="true"></div>
+    </figure>
+  </article>
+</main>
+<footer><span class="matrix">Foolscap Folio</span><span class="punch" aria-hidden="true"></span><a href="#top">Back to top ↑</a></footer>
+<script>
+// Same editorial sample as the article. The chart and table share these values.
+const rows=[[1838,8.66],[1843,10.70],[1856,13.11],[1863,14.46],[1876,15.09],[1882,16.07],[1885,18.73],[1889,20.01],[1893,21.81],[1898,22.29],[1900,23.02],[1907,23.99],[1909,26.06],[1929,27.83],[1933,28.92],[1935,29.98],[1938,30.99],[1952,34.51]];
+let path='';
+for (const [year,speed] of rows){
+  const row=document.querySelector('tbody').insertRow();
+  for(const value of [year,speed.toFixed(2),year<1876?'Paddle':year<1889?'Single screw':year<1907?'Twin screw':'Turbine'])row.insertCell().textContent=value;
+  const x=28+(year-1838)*326/114, y=24+(35-speed)*4.8;
+  path+=path?'H'+x+'V'+y:'M'+x+' '+y;
+  const circle=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  circle.setAttribute('cx',x);circle.setAttribute('cy',y);circle.setAttribute('r',3);
+  document.querySelector('#marks').append(circle)
+}
+document.querySelector('#steps').setAttribute('d',path)
+</script>
+</body>
+</html>

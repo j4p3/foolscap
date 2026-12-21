@@ -74,6 +74,9 @@ honors `prefers-color-scheme`).
    colours: `chart.1–6`, then `chart.7–12` for figures with more categories.
 5. Node-link graphs: include `site/assets/foolscap-graph.js` (no dependencies) and
    compose `.fc-graph*` classes — see `docs/graph.md`.
+6. Press add-on (paper ground, wave dividers, dot-matrix labels, glitch images): include
+   `site/assets/foolscap-press.css` after `foolscap.css`, then `site/assets/press/paper-voronoi.js`
+   and `site/assets/foolscap-press.js` — see `docs/press-addon.md` and `site/press.html`.
 
 Only edit `tokens/foolscap.tokens.json`; everything in `dist/` is generated.
 

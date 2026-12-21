@@ -1,6 +1,7 @@
 /* Foolscap press: the reading-page vocabulary proved in docs/press, as reusable
    classes. Drifting paper ground, wave section dividers, dot-matrix labels,
-   printer's marks and the glitch image treatment. Pair with foolscap-press.js.
+   printer's marks and the glitch image treatment. Pair with foolscap-press.js
+   (and press/paper-voronoi.js for the ground). See docs/press-addon.md.
    Token values only, plus the two press inks the proofs introduced. */
 :root {
   --fc-press-spot: #c0401d;
@@ -29,6 +30,7 @@
     padding: 0.8rem var(--fc-sheet-gutter);
     background-color: var(--fc-color-surface-page);
   }
+  .fc-sheet > :first-child { margin-top: 0; }
   /* Figures and data keep a softer, feathered ground. */
   .fc-ground { position: relative; isolation: isolate; }
   .fc-ground::before {

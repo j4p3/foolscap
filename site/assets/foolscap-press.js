@@ -8,7 +8,7 @@
      svg.fc-wave                   animated thread divider
      .fc-paper                     drifting Voronoi ground (first one only)
      [data-fc-ambient]             pause / resume button for ground and dividers
-     .fc-glitch > img              split-ink image treatment
+     .fc-glitch > img              split-ink image treatment (opt-in, per image)
      [data-fc-glitch-toggle]       button toggling the treatment on the page
    Theme changes are picked up from the "fc:theme" event the kit dispatches. */
 (function () {
@@ -469,7 +469,8 @@
     figure.addEventListener("focusin", enter);
     figure.addEventListener("focusout", leave);
   }
-  /* Wrap bare images (Markdown output, say) so they take the treatment. */
+  /* Opt-in helper: wrap the images a selector matches so they take the treatment.
+     Nothing calls this by default. */
   function wrapImages(selector, root) {
     (root || document).querySelectorAll(selector).forEach((img) => {
       if (img.closest(".fc-glitch")) return;

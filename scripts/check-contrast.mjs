@@ -63,6 +63,7 @@ const pairs = [
   ["color.feedback.success", "color.feedback.success-surface", 4.5, "success note"],
   ["color.feedback.warning", "color.feedback.warning-surface", 4.5, "warning note"],
   ["color.feedback.danger", "color.feedback.danger-surface", 4.5, "danger note"],
+  ["component.button.secondary.text", "color.surface.sunken", 4.5, "secondary button label on its hover ground"],
   ["color.chart.axis", "color.surface.page", 4.5, "axis labels"],
   // Chart series are non-text graphics (3:1) on the pane they are drawn in.
   ...Array.from({ length: 12 }, (_, i) => [`color.chart.${i + 1}`, "color.surface.raised", 3, `chart series ${i + 1} on pane`]),

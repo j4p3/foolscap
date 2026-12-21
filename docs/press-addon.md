@@ -24,10 +24,10 @@ Foolscap page can use. It is optional and sits on top of the kit.
 | `.fc-matrix` | Five-by-seven dot-matrix cut | Short identifiers: subjects, plate and figure numbers. A–Z, 0–9 and `. - / : + % '`. Anything else stays plain mono. The text stays in the DOM. Add `.fc-matrix-plain` for large numerals. |
 | `.fc-rubric`, `.fc-hatch` | Subject line with a hatched spacer | Above a headline. |
 | `.fc-credit`, `.fc-caption` | Secondary text in Lora italic | Bylines, captions and notes. No tracking. |
-| `.fc-jump` | Underlined text link with a hatch trail | Secondary actions. Primary, secondary and destructive buttons keep `.fc-btn-plated`. |
+| `.fc-jump` | Underlined text link with a hatch trail | Secondary actions. Primary, secondary and destructive buttons are plated by default. |
 | `.fc-punch`, `.fc-tickrule` | Printer's marks | Masthead rail and colophon. |
 | `.fc-raster` (+ `.fc-raster-spot`) | Pixel-screen bar fill | Simple measures. Set the width inline and keep the value explicit beside it. |
-| `.fc-glitch` | Split-ink image treatment | Wrap an `<img>`. Still by default, moves under the pointer or focus. `fcPress.wrapImages(".fc-prose img")` wraps Markdown output. Images the shader cannot read (another origin without CORS, or no WebGL2) get the same band shift and channel split from an SVG filter. |
+| `.fc-glitch` | Split-ink image treatment, opt-in | Nothing is glitched unless the implementer asks: wrap a chosen `<img>`. Still by default, moves under the pointer or focus. `fcPress.wrapImages(selector)` wraps images in bulk if you want that. Images the shader cannot read (another origin without CORS, or no WebGL2) get the same band shift and channel split from an SVG filter. |
 | `[data-fc-ambient]` | Pause button for the ground and dividers | Put `.fc-ambient` on it with the two icon paths (`.fc-ambient-pause`, `.fc-ambient-resume`). Hidden under reduced motion, which keeps everything still. |
 | `[data-fc-glitch-toggle]` | Page-wide glitch switch | Style with `.fc-glitch-toggle`. The choice lasts for the tab session. |
 

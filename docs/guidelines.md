@@ -156,7 +156,7 @@ No blur shadows anywhere. Depth = plate offset only:
 | `shadow.plate-ink` | 6px/6px action ink | Emphasized CTA panes |
 | `shadow.plate-sm` | 3px/3px ochre-400 | Buttons/chips (e.g. active state) |
 
-Max one plated element per view.
+Max one large plated element (pane, figure, pull quote) per view. Primary, secondary and destructive buttons carry the small plate by default.
 
 ## 5. Elements
 
@@ -164,10 +164,11 @@ Class names as implemented in `site/assets/foolscap.css` (all consume component 
 
 | Element | Class | Spec |
 |---|---|---|
-| Button, primary | `.fc-btn.fc-btn-primary` | Mono caps 12px/+14%, 40px height, px 20px, rule border, ink fill, hover deepens to `action.primary-hover`, active nudges 1px down-right |
-| Button, secondary | `.fc-btn.fc-btn-secondary` | Same box; transparent fill, `action.secondary` ink+border; hover fills ink |
+| Button, primary | `.fc-btn.fc-btn-primary` | Mono caps 12px/+14%, 40px height, px 20px, rule border, ink fill on the offset plate, hover deepens to `action.primary-hover`, active presses onto the plate |
+| Button, secondary | `.fc-btn.fc-btn-secondary` | Same box and plate; transparent fill, `action.secondary` ink+border; hover tints the ground to `surface.sunken` and the ink stays put |
 | Button, ghost | `.fc-btn.fc-btn-ghost` | No border; link ink; hover underlines |
-| Button, destructive | `.fc-btn.fc-btn-destructive` | Rust fill |
+| Button, destructive | `.fc-btn.fc-btn-destructive` | Rust fill on the plate |
+| Button, flat | add `.fc-btn-flat` | Drops the plate, for dense rows of small controls |
 | Chip | `.fc-chip` (`.fc-chip-selected`) | Mono caps 12px, 24px height, px 10px, 1.5px rule, radius-tick; selected = highlight fill + strong border |
 | Label / eyebrow | `.fc-label` | Mono caps 12px/+14%, muted ink |
 | Pane | `.fc-pane` (+`.fc-pane-header`, `.fc-pane-body`) | Raised surface, hairline frame, radius-none; header = label voice + hairline underneath, 12px/16px padding |

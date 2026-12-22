@@ -69,6 +69,7 @@
     background: none;
     cursor: not-allowed;
     translate: none;
+    box-shadow: none;
   }
 
   .fc-btn-primary {
@@ -86,9 +87,9 @@
     border-color: var(--fc-component-button-secondary-border);
     color: var(--fc-component-button-secondary-text);
   }
+  /* Hover only tints the ground one surface step, so the ink never has to invert. */
   .fc-btn-secondary:hover:not(:disabled, [aria-disabled="true"]) {
-    background-color: var(--fc-color-action-secondary);
-    color: var(--fc-color-action-on-primary);
+    background-color: var(--fc-color-surface-sunken);
   }
 
   .fc-btn-ghost {
@@ -107,9 +108,19 @@
     border-color: var(--fc-component-button-destructive-background-hover);
   }
 
-  /* plated (emphasized) button: the offset press effect */
-  .fc-btn-plated { box-shadow: var(--fc-shadow-plate-sm); }
-  .fc-btn-plated:active { translate: 3px 3px; box-shadow: 0 0 0 0 var(--fc-color-emphasis-plate); }
+  /* The offset plate is the default backing for primary, secondary and
+     destructive buttons (.fc-btn-plated adds it to any other button).
+     .fc-btn-flat removes it where a row of small controls would get crowded. */
+  .fc-btn-primary:not(:disabled, [aria-disabled="true"]),
+  .fc-btn-secondary:not(:disabled, [aria-disabled="true"]),
+  .fc-btn-destructive:not(:disabled, [aria-disabled="true"]),
+  .fc-btn-plated:not(:disabled, [aria-disabled="true"]) { box-shadow: var(--fc-shadow-plate-sm); }
+  .fc-btn-primary:active:not(:disabled, [aria-disabled="true"]),
+  .fc-btn-secondary:active:not(:disabled, [aria-disabled="true"]),
+  .fc-btn-destructive:active:not(:disabled, [aria-disabled="true"]),
+  .fc-btn-plated:active:not(:disabled, [aria-disabled="true"]) { translate: 3px 3px; box-shadow: 0 0 0 0 var(--fc-color-emphasis-plate); }
+  .fc-btn.fc-btn-flat:not(:disabled, [aria-disabled="true"]) { box-shadow: none; }
+  .fc-btn.fc-btn-flat:active:not(:disabled, [aria-disabled="true"]) { translate: 1px 1px; box-shadow: none; }
 
   /* ---------- chips ---------- */
 

@@ -5,6 +5,7 @@
 @import "../../dist/foolscap.theme.css";
 @import "./fonts.css";
 @import "./foolscap.css";
+@import "./foolscap-press.css";
 
 @layer base {
   html {

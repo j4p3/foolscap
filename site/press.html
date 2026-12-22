@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Press components — Foolscap</title>
+<meta name="description" content="The Foolscap press add-on: paper ground, wave dividers, dot-matrix labels, printer's marks and the glitch image." />
+<link rel="stylesheet" href="assets/built/app.css" />
+<script src="assets/foolscap-plot.js"></script>
+<script defer src="assets/press/paper-voronoi.js"></script>
+<script defer src="assets/foolscap-press.js"></script>
+</head>
+<body class="text-text-primary font-text">
+<div class="fc-paper"></div>
+
+<div class="max-w-page mx-auto px-6">
+  <header class="fc-tickrule flex flex-wrap items-center justify-between gap-4 py-4">
+    <a class="font-display text-h3 tracking-tight" href="index.html">Foolscap</a>
+    <span class="fc-label flex items-center gap-4"><span class="fc-punch" aria-hidden="true"></span>Press add-on</span>
+    <div class="flex items-center gap-3">
+      <a class="fc-label hover:text-text-primary" href="styleguide.html">Styleguide</a>
+      <button class="fc-label cursor-pointer hover:text-text-primary" data-theme-toggle onclick="fcToggleTheme()">Blueprint</button>
+      <button class="fc-ambient" data-fc-ambient type="button">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <path class="fc-ambient-pause" d="M4 2h2.6v12H4zM9.4 2H12v12H9.4z"/>
+          <path class="fc-ambient-resume" d="M4 2l10 6-10 6z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="pb-16">
+    <div class="pt-9 pb-2">
+      <div class="fc-rubric"><span class="fc-matrix">Press add-on</span><span class="fc-hatch" aria-hidden="true"></span> foolscap-press.css · .js</div>
+      <h1 class="font-display text-h1 md:text-display tracking-tight mt-4 max-w-[18ch]">A quieter page with a <i>digital</i> grain</h1>
+      <p class="text-lede mt-4 max-w-[34em]">The reading vocabulary proved in the press proofs, as classes any Foolscap page can use. Paragraphs stay still. The page gets its character from the ground, the dividers and the short labels.</p>
+      <p class="fc-credit mt-4">Foolscap <span class="fc-sep">⁄</span> include after foolscap.css</p>
+    </div>
+
+    <div class="fc-divider" aria-hidden="true"><svg class="fc-wave"></svg><span class="fc-register"></span></div>
+
+    <div class="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+      <section>
+        <h2 class="font-display text-h2 tracking-tight mb-5">Ground, sheet and divider</h2>
+        <div class="fc-sheet fc-prose">
+          <p><code>.fc-paper</code> is a fixed Voronoi ground in four shades of the page colour. Keep the page background on <code>html</code>, leave <code>body</code> transparent, and wrap running text in <code>.fc-sheet</code> so paragraphs sit on a solid block whose edge feathers into the ground.</p>
+          <p><code>.fc-divider</code> holds an <code>svg.fc-wave</code> and a <code>.fc-register</code> mark, with no number. Eight threads open one by one, twist around the rule and close. Use one per major section. Smaller subdivisions only need type and space.</p>
+          <p>A button with <code>data-fc-ambient</code> pauses the ground and the dividers together. Reduced motion keeps both still.</p>
+        </div>
+      </section>
+      <figure class="fc-ground self-start">
+        <figcaption class="fc-caption"><b class="fc-matrix">Plate 01</b> <span>Sample plate, split inks</span>
+          <button class="fc-glitch-toggle ml-auto" data-fc-glitch-toggle type="button" aria-pressed="true">Glitch</button></figcaption>
+        <span class="fc-glitch mt-3"><img src="assets/press/plate.svg" width="900" height="560" alt="A red sun over a ruled sea with a small steamer on the horizon."></span>
+      </figure>
+    </div>
+
+    <div class="fc-divider" aria-hidden="true"><svg class="fc-wave"></svg><span class="fc-register"></span></div>
+
+    <div class="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+      <section>
+        <h2 class="font-display text-h2 tracking-tight mb-5">Labels, marks and measures</h2>
+        <div class="fc-sheet fc-prose">
+          <p><code>.fc-matrix</code> sets a short identifier in a five-by-seven pixel cut: subjects, plate and figure numbers. The text stays in the document. Anything outside the cut falls back to plain mono, and prose, controls and axis ticks keep conventional letterforms.</p>
+          <p><code>.fc-rubric</code>, <code>.fc-hatch</code>, <code>.fc-punch</code> and <code>.fc-tickrule</code> are the printer's marks. <code>.fc-credit</code> and <code>.fc-caption</code> set secondary text in Lora italic. <code>.fc-jump</code> is a quiet text link for secondary actions. Primary actions keep the plated button.</p>
+          <p><a class="fc-jump" href="styleguide.html">See the full specimen <span class="fc-hatch" aria-hidden="true"></span></a></p>
+        </div>
+      </section>
+      <figure class="fc-ground self-start">
+        <figcaption class="fc-caption"><b class="fc-matrix">Fig. 02</b> <span>Days for 3,000 nautical miles</span></figcaption>
+        <div class="flex items-center justify-between mt-6 mb-2 font-data text-small"><span>1838</span><span class="fc-matrix fc-matrix-plain text-text-primary" style="font-size:1.8rem">14.4</span></div>
+        <div class="fc-raster" aria-hidden="true"></div>
+        <div class="flex items-center justify-between mt-6 mb-2 font-data text-small"><span>1952</span><span class="fc-matrix fc-matrix-plain text-text-primary" style="font-size:1.8rem">3.6</span></div>
+        <div class="fc-raster fc-raster-spot" style="width:25%" aria-hidden="true"></div>
+      </figure>
+    </div>
+  </main>
+
+  <footer class="border-t border-border-strong py-6 flex flex-wrap items-center gap-4">
+    <span class="fc-matrix">Foolscap Folio</span><span class="fc-punch" aria-hidden="true"></span>
+    <a class="fc-label ml-auto hover:text-text-primary" href="#">Back to top ↑</a>
+  </footer>
+</div>
+</body>
+</html>

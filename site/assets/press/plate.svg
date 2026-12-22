@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560">
+  <!-- Sample plate for the glitch treatment: a sun over a ruled sea. Transparent ground. -->
+  <circle cx="450" cy="250" r="190" fill="#da542f"/>
+  <g stroke="#f6f0e1" stroke-opacity=".4" stroke-width="1.6">
+    <path d="M270 190H630M262 220H638M260 250H640M262 280H638M270 310H630M285 340H615M310 370H590"/>
+  </g>
+  <circle cx="450" cy="250" r="206" fill="none" stroke="#152f2b" stroke-width="1.2"/>
+  <g stroke="#152f2b" fill="none">
+    <path d="M40 250H860M450 20V470" stroke-width=".9"/>
+    <path d="M60 420Q300 40 840 150" stroke-width="1.4" stroke-dasharray="5 6"/>
+    <g stroke-width="2.2">
+      <path d="M30 440q30-16 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0"/>
+      <path d="M30 464q30-16 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0"/>
+      <path d="M30 488q30-16 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0"/>
+      <path d="M30 512q30-16 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0"/>
+    </g>
+  </g>
+  <path d="M250 400h400l-30 34H290z" fill="#152f2b"/>
+  <path d="M330 400v-46h44v46M430 400v-70h50v70M540 400v-40h40v40" fill="#152f2b"/>
+  <path d="M300 398h300" stroke="#da542f" stroke-width="5"/>
+</svg>

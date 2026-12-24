@@ -8,7 +8,21 @@ plate. No skeuomorphism.
 Demo: a personal blog ("The Foolscap Folio") plus a full specimen sheet.
 
 Live: **https://foolscap.castle.bonner.jp/** ·
-[Styleguide](https://foolscap.castle.bonner.jp/styleguide.html)
+[Styleguide](https://foolscap.castle.bonner.jp/styleguide.html) ·
+[Press Add-on](https://foolscap.castle.bonner.jp/press.html)
+
+## Screenshots
+
+| Paper Light — Folio | Blueprint Dark — Folio |
+| --- | --- |
+| ![Foolscap Folio in Paper Light](screenshots/folio-paper.png) | ![Foolscap Folio in Blueprint Dark](screenshots/folio-blueprint.png) |
+
+| Specimen Styleguide | Press Add-on (Blueprint Dark) |
+| --- | --- |
+| ![Foolscap Styleguide in Paper Light](screenshots/styleguide-paper.png) | ![Foolscap Press Add-on in Blueprint Dark](screenshots/press-blueprint.png) |
+
+### Built with Foolscap
+- **[Foolscap Terminal Zero](https://github.com/j4p3/foolscap-terminal-zero)** — Blueprint Dark / Paper Light Teleprinter theme & plugin for Hermes Desktop.
 
 ## Castle deployment
 
